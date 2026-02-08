@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dearest Esther ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #0c1445, #1a237e, #311b92);
+            color: #f5f5f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Stars and planets background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+        }
+        
+        /* Crescent moon */
+        .moon {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.7);
+            z-index: 1;
+        }
+        
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            width: 70px;
+            height: 70px;
+            background-color: #311b92;
+            border-radius: 50%;
+        }
+        
+        /* Main container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+            z-index: 2;
+            position: relative;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 30px;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #e1bee7;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        /* Message styling */
+        .message-box {
+            background-color: rgba(25, 25, 112, 0.7);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #5c6bc0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-box::before {
+            content: '☪️';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .message p {
+            margin-bottom: 25px;
+        }
+        
+        .heart {
+            color: #ff4081;
+            font-size: 1.8rem;
+            margin: 0 5px;
+        }
+        
+        .signature {
+            text-align: right;
+            font-size: 1.8rem;
+            margin-top: 30px;
+            color: #ffeb3b;
+            font-family: 'Brush Script MT', cursive;
+        }
+        
+        /* Question section */
+        .question-box {
+            background-color: rgba(106, 27, 154, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 0 20px rgba(156, 39, 176, 0.5);
+            border: 1px solid #ba68c8;
+        }
+        
+        .question {
+            font-size: 2.2rem;
+            color: #ffeb3b;
+            margin-bottom: 30px;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 180px;
+        }
+        
+        .forever {
+            background: linear-gradient(to right, #4a148c, #7b1fa2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(123, 31, 162, 0.4);
+        }
+        
+        .always {
+            background: linear-gradient(to right, #ff4081, #f50057);
+            color: white;
+            box-shadow: 0 5px 15px rgba(245, 0, 87, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b39ddb;
+            font-size: 1.2rem;
+        }
+        
+        .footer-heart {
+            color: #ff4081;
+            margin: 0 5px;
+        }
+        
+        /* Music player */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: rgba(30, 30, 70, 0.8);
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .music-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .music-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .song-title {
+            font-size: 0.9rem;
+            color: #bb86fc;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .message {
+                font-size: 1.2rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+                min-width: 150px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .message-box, .question-box {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .moon {
+                width: 60px;
+                height: 60px;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .moon::after {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Crescent Moon -->
+    <div class="moon"></div>
+    
+    <!-- Stars and Planets Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <header>
+            <h1>For My Dearest Esther</h1>
+            <div class="subtitle">A Celestial Message of Love ☪️</div>
+        </header>
+        
+        <div class="message-box">
+            <div class="message">
+                <p>My Dearest Esther, Mi Amor <span class="heart">❤️</span></p>
+                
+                <p>From the moment you came into my life, the world has held more color, more music, and more meaning. Just thinking of your smile, <span class="heart">🥰</span>, fills my heart with a warmth that nothing else can.</p>
+                
+                <p>You are my calm in the chaos, my sunshine on a cloudy day, and the beautiful reason behind my happiest moments. Every day with you feels like a blessing I'm still learning to deserve.</p>
+                
+                <p>I love the way you laugh, the way you care, the incredible person you are. I love you—your strength, your kindness, your beautiful soul.</p>
+                
+                <p>You are my greatest adventure and my safest place to call home. Te amo, today, tomorrow, and always.</p>
+                
+                <div class="signature">
+                    Forever Yours,<br>
+                    Tu Amor<br><br>
+                    <span class="heart">❤️🥰❤️🥰❤️</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question-box">
+            <div class="question">Will you be by my side, hun?</div>
+            <div class="buttons">
+                <button class="btn forever" id="foreverBtn">Forever</button>
+                <button class="btn always" id="alwaysBtn">Always</button>
+            </div>
+        </div>
+        
+        <footer>
+            Made with <span class="footer-heart">♥</span> deep love by His Majesty Farhan ☪️
+        </footer>
+    </div>
+    
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-btn" id="playBtn">
+            <i class="fas fa-play"></i>
+        </button>
+        <div class="song-title">"You and I" by Lexnour</div>
+        <button class="music-btn" id="volumeBtn">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+    
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-you-and-i-541.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <script>
+        // Create stars and planets
+        const starsContainer = document.getElementById('stars');
+        
+        // Create stars
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            // Random size between 1-3px
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            
+            // Random position
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            
+            // Random opacity
+            star.style.opacity = Math.random() * 0.8 + 0.2;
+            
+            starsContainer.appendChild(star);
+        }
+        
+        // Create planets
+        for (let i = 0; i < 5; i++) {
+            const planet = document.createElement('div');
+            planet.classList.add('planet');
+            
+            // Random size between 30-80px
+            const size = Math.random() * 50 + 30;
+            planet.style.width = `${size}px`;
+            planet.style.height = `${size}px`;
+            
+            // Random position
+            planet.style.left = `${Math.random() * 90}%`;
+            planet.style.top = `${Math.random() * 90}%`;
+            
+            // Random color
+            const colors = ['#4a148c', '#311b92', '#1a237e', '#0d47a1', '#01579b'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            planet.style.backgroundColor = color;
+            
+            starsContainer.appendChild(planet);
+        }
+        
+        // Music player functionality
+        const audio = document.getElementById('backgroundMusic');
+        const playBtn = document.getElementById('playBtn');
+        const volumeBtn = document.getElementById('volumeBtn');
+        let isPlaying = false;
+        let isMuted = false;
+        
+        // Play/pause functionality
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                audio.play().catch(e => {
+                    // If autoplay is blocked, show a message
+                    alert("Please click to play the background music. Some browsers require user interaction.");
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    isPlaying = false;
+                });
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        // Volume mute/unmute functionality
+        volumeBtn.addEventListener('click', () => {
+            if (isMuted) {
+                audio.volume = 1;
+                volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                audio.volume = 0;
+                volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
+            isMuted = !isMuted;
+        });
+        
+        // Set initial volume
+        audio.volume = 0.5;
+        
+        // Button click effects
+        const foreverBtn = document.getElementById('foreverBtn');
+        const alwaysBtn = document.getElementById('alwaysBtn');
+        
+        foreverBtn.addEventListener('click', () => {
+            foreverBtn.innerHTML = 'YES! Forever! ❤️';
+            alwaysBtn.innerHTML = 'Always';
+            
+            // Create hearts animation
+            createHearts();
+            
+            // Play a happy sound (using a simple beep since we can't assume audio files)
+            playCelebrationSound();
+        });
+        
+        alwaysBtn.addEventListener('click', () => {
+            alwaysBtn.innerHTML = 'YES! Always! 💖';
+            foreverBtn.innerHTML = 'Forever';
+            
+            // Create hearts animation
+            createHearts();
+            
+            // Play a happy sound
+            playCelebrationSound();
+        });
+        
+        // Function to create floating hearts
+        function createHearts() {
+            const hearts = ['❤️', '💖', '🥰', '💕', '☪️'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.position = 'fixed';
+                heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = '100%';
+                heart.style.zIndex = '1000';
+                heart.style.opacity = '0.9';
+                heart.style.pointerEvents = 'none';
+                
+                document.body.appendChild(heart);
+                
+                // Animate the heart
+                const animation = heart.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove heart after animation
+                animation.onfinish = () => {
+                    heart.remove();
+                };
+            }
+        }
+        
+        // Function to play a celebration sound
+        function playCelebrationSound() {
+            // Create a simple beep using the Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 523.25; // C5 note
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 1);
+            } catch (e) {
+                console.log("Audio context not supported");
+            }
+        }
+        
+        // Try to autoplay music with user interaction
+        document.addEventListener('click', function initAudio() {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                }).catch(e => {
+                    // Autoplay was prevented
+                    console.log("Autoplay prevented");
+                });
+                
+                // Remove the event listener after first click
+                document.removeEventListener('click', initAudio);
+            }
+        });
+    </script>
+</body>
+</html>
